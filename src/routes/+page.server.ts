@@ -1,0 +1,37 @@
+import { db } from "#lib/server/db/index.ts";
+import { media } from "#lib/server/db/schema.ts";
+import { eq } from "drizzle-orm";
+import type { Actions } from "./$types";
+import type { PageServerLoad } from "./$types";
+import { fail } from "@sveltejs/kit";
+
+export const load: PageServerLoad = async() => {
+    return {
+        media: await db.select().from(media)
+    }
+}
+
+export const actions = {
+    create: async({request}) => {
+        const data = await request.formData();
+        const title = String(data.get('title')).trim();
+        const description = String(data.get('description')).trim();
+        const rating = Number(data.get('rating'));
+
+        if(!title) {
+            return fail(400, {title, missing: true})
+        }
+        
+        await db
+        .insert(media)
+        .values({title: title, description: description, rating: rating})
+
+        return{success: true};
+    },
+    delete: async({request}) => {
+        const data = await request.formData();
+        const id = Number(data.get('id'));
+
+        await db.delete(media).where(eq(media.id, id));
+    }
+} satisfies Actions
