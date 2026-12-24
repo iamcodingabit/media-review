@@ -12,5 +12,5 @@
     font-family: "Roboto", sans-serif;
 }
 .container{
-    @apply max-w-1/2 mx-auto
+    @apply max-w-md mx-auto px-2
 }

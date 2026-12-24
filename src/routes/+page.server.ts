@@ -7,7 +7,7 @@ import { fail } from "@sveltejs/kit";
 
 export const load: PageServerLoad = async() => {
     return {
-        media: await db.select().from(media)
+        media: await db.select().from(media).orderBy(media.title)
     }
 }
 
