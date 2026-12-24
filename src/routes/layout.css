@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+@plugin 'daisyui'{
+    themes: light --default, night --prefersdark;
+};
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 
@@ -8,12 +11,6 @@
     font-size: 16px;
     font-family: "Roboto", sans-serif;
 }
-
-body {
-    background-color: var(--color-slate-700);
-    color: var(--color-slate-200);
-}
-
 .container{
-    @apply max-w-1/2 ml-auto mr-auto
+    @apply max-w-1/2 mx-auto
 }
