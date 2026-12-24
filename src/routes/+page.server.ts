@@ -1,10 +1,11 @@
 import { db } from "#lib/server/db/index.ts";
-import { media } from "#lib/server/db/schema.ts";
 import { eq } from "drizzle-orm";
 import type { Actions } from "./$types";
 import type { PageServerLoad } from "./$types";
 import { fail } from "@sveltejs/kit";
+import { Genre } from "#lib/server/db/schema.ts";
 
+/*
 export const load: PageServerLoad = async() => {
     return {
         media: await db.select().from(media).orderBy(media.title)
@@ -35,3 +36,4 @@ export const actions = {
         await db.delete(media).where(eq(media.id, id));
     }
 } satisfies Actions
+*/

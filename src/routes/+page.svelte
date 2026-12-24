@@ -1,15 +1,26 @@
 <script lang="ts">
-import type { PageProps } from "./$types";
+	import type { PageProps } from './$types';
 
-let {data, form}: PageProps = $props();
+	let { data, form }: PageProps = $props();
 </script>
 
+<div class="container">
+	
+</div>
 
+<!--
 <div class="container">
 	{#each data.media as m (m.id)}
 		<div class="flex gap-1 items-center mb-1">
-			<div class="flex-6">{m.title}</div>
-			<button name="id" form="delete-form" value={m.id} type="submit" class="btn btn-primary flex-1">DELETE</button>
+			<div class="flex-6">
+				<div class="text-lg">{m.title}</div>
+				{#if m.description}
+					<div class="text-sm">{m.description}</div>
+				{:else}
+					<div class="text-sm">No description</div>
+				{/if}
+			</div>
+			<button name="id" form="delete-form" value={m.id} type="submit" class="btn btn-error flex-1">DELETE</button>
 			
 			<form id="delete-form" method="POST" action="?/delete" ></form>
 			
@@ -31,7 +42,8 @@ let {data, form}: PageProps = $props();
 				<span class="label">Rating</span>
 				<input name="rating" type="number" class="input w-full">
 			</label>
-			<button class="btn btn-primary">Submit</button>
+			<button class="btn btn-neutral  w-full">Submit</button>
 	</fieldset>
     </form>
 </div>
+-->
