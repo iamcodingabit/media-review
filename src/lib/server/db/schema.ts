@@ -15,13 +15,13 @@ export const Media = sqliteTable("media", {
   id: integer().primaryKey(),
   title: text().notNull(),
   // BETWEEN 1 AND 5
-  rating: integer().default(1),
+  rating: integer().default(0),
   review: text(),
   genreId: integer("genre_id").notNull().references(() => Genre.id),
   typeId: integer("type_id").notNull().references(() => Type.id),
 },
 (table) => [
-	check("review_check1", sql`${table.review} BETWEEN 1 AND 5`)
+	check("rating_check1", sql`${table.rating} BETWEEN 0 AND 5`)
 ]
 );
 

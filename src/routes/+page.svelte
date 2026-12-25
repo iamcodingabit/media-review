@@ -1,11 +1,75 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-
+	let rating = $state(0);
 	let { data, form }: PageProps = $props();
 </script>
 
 <div class="container">
-	
+	<!--
+		Form:
+		NAME
+	-->
+	<form method="POST" action="?/create" class="mb-4 grid">
+		<fieldset class="fieldset bg-base-200 p-4">
+			<legend class="fieldset-legend">Insert Media</legend>
+			<label class="flex flex-col">
+				<span class="label">Title</span>
+				<input name="title" type="text" class="input w-full" required />
+			</label>
+
+			<label class="flex flex-col">
+				<span class="label">Rating</span>
+				<div class="rating rating-lg">
+					{#each {length: 6} as _, i}
+						{#if i === 0}
+							<input
+								type="radio"
+								name="rating"
+								bind:group={rating}
+								class="mask bg-neutral mask-star-2"
+								aria-label={`${i} star`} 
+								value={i}
+							/>
+						{:else}
+							<input
+								type="radio"
+								name="rating"
+								bind:group={rating}
+								class="mask bg-orange-400 mask-star-2"
+								aria-label={`${i} star`} 
+								value={i}
+							/>
+						{/if}
+					{/each}
+				</div>
+			</label>
+
+			<label class="flex flex-col">
+				<span class="label">Review</span>
+				<textarea name="review" placeholder="Primary" class="textarea w-full"></textarea>
+			</label>
+
+			<label class="flex flex-col">
+				<span class="label">Type</span>
+				<select class="select w-full" name="type">
+					{#each data.type as t (t.id)}
+						<option value={t.id}>{t.name}</option>
+					{/each}
+				</select>
+			</label>
+
+			<label class="flex flex-col">
+				<span class="label">Genre</span>
+				<select class="select w-full" name="genre">
+					{#each data.genre as g (g.id)}
+						<option value={g.id}>{g.name}</option>
+					{/each}
+				</select>
+			</label>
+			
+			<button class="btn w-full btn-neutral">Submit</button>
+		</fieldset>
+	</form>
 </div>
 
 <!--

@@ -3,8 +3,36 @@ import { eq } from "drizzle-orm";
 import type { Actions } from "./$types";
 import type { PageServerLoad } from "./$types";
 import { fail } from "@sveltejs/kit";
-import { Genre } from "#lib/server/db/schema.ts";
+import { Genre, Media, Type } from "#lib/server/db/schema.ts";
 
+export const load: PageServerLoad = async() => {
+    return {
+        media: await db.select().from(Media).orderBy(Media.title),
+        genre: await db.select().from(Genre),
+        type: await db.select().from(Type).orderBy(Type.name),
+    }
+}
+
+export const actions = {
+    create: async({request}) => {
+        const data = await request.formData();
+        const title = String(data.get("title")).trim();
+        const rating = Number(data.get("rating"));
+        const review = String(data.get("review")).trim();
+        const genreId = Number(data.get("genre"));
+        const typeId = Number(data.get("type"));
+
+        await db.insert(Media).values({
+            title: title,
+            rating: rating,
+            review: review,
+            genreId: genreId,
+            typeId: typeId,
+        })
+
+        return{success:true};
+    }
+} satisfies Actions
 /*
 export const load: PageServerLoad = async() => {
     return {
