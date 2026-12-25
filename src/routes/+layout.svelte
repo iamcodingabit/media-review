@@ -17,7 +17,7 @@
 	</div>
 	<ul class="menu menu-horizontal gap-2">
 		<li><a href={resolve("/genres")}>Genres</a></li>
-		<li><a href={resolve("/")}>Types</a></li>
+		<li><a href={resolve("/types")}>Types</a></li>
 	</ul>
 </nav>
 
