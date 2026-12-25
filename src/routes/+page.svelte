@@ -20,14 +20,14 @@
 			<label class="flex flex-col">
 				<span class="label">Rating</span>
 				<div class="rating rating-lg">
-					{#each {length: 6} as _, i}
+					{#each { length: 6 } as _, i}
 						{#if i === 0}
 							<input
 								type="radio"
 								name="rating"
 								bind:group={rating}
 								class="mask bg-neutral mask-star-2"
-								aria-label={`${i} star`} 
+								aria-label={`${i} star`}
 								value={i}
 							/>
 						{:else}
@@ -36,7 +36,7 @@
 								name="rating"
 								bind:group={rating}
 								class="mask bg-orange-400 mask-star-2"
-								aria-label={`${i} star`} 
+								aria-label={`${i} star`}
 								value={i}
 							/>
 						{/if}
@@ -66,10 +66,22 @@
 					{/each}
 				</select>
 			</label>
-			
+
 			<button class="btn w-full btn-neutral">Submit</button>
 		</fieldset>
 	</form>
+	<ul class="list rounded-box bg-neutral shadow-md">
+		{#each data.media as m (m.id)}
+			<li class="list-row items-center">
+				<div class="col-span-8">{m.title}</div>
+				<button class="btn btn-info">Update</button>
+				<button name="id" value={m.id} type="submit" form="delete-form" class="btn btn-error">Delete</button>
+				
+				<form id="delete-form" method="POST" action="?/delete" class="hidden"></form>
+			</li>
+			
+		{/each}
+	</ul>
 </div>
 
 <!--

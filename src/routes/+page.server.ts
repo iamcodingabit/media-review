@@ -31,6 +31,14 @@ export const actions = {
         })
 
         return{success:true};
+    },
+    delete: async({request}) => {
+        const data = await request.formData();
+        const id = Number(data.get("id"));
+
+        await db.delete(Media).where(eq(Media.id, id));
+
+        return{success:true};
     }
 } satisfies Actions
 /*
